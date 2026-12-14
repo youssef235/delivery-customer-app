@@ -47,7 +47,7 @@ jobs:
         run: >
           flutter build apk --release
           --dart-define=API_BASE_URL=https://57.129.204.139.sslip.io
-          --dart-define=APK_URL=https://github.com/youssef235/delivery-customer-app/releases/latest/download/delivery-customer.apk
+          --dart-define=APK_URL=https://57.129.204.139.sslip.io/get
 
       - name: Collect APK
         run: cp build/app/outputs/flutter-apk/app-release.apk delivery-customer.apk
