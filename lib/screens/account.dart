@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../api.dart';
 import '../app_state.dart';
+import '../config.dart';
 import '../theme.dart';
 import 'auth_sheet.dart';
 
@@ -248,6 +250,35 @@ class _AccountScreenState extends State<AccountScreen> {
               ),
             ),
           ],
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: cardDecoration(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('شارك التطبيق',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: kInk)),
+                const SizedBox(height: 6),
+                const Text(
+                  'ابعت اللينك لأي حد محتاج توصيل — التطبيق بسيط ومجاني.',
+                  style: TextStyle(fontSize: 13, color: kMuted, height: 1.6),
+                ),
+                const SizedBox(height: 10),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: () => Share.share(kApkUrl.isEmpty
+                        ? 'اطلب من وصل — تطبيق التوصيل'
+                        : 'اطلب من وصل — حمّل التطبيق من هنا:\n$kApkUrl'),
+                    icon: const Icon(Icons.share_outlined, size: 18),
+                    label: const Text('شير التطبيق'),
+                    style: TextButton.styleFrom(foregroundColor: kBrand),
+                  ),
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 18),
           const Center(
             child: Text('وصل — طلبك يوصلك في مكانه',

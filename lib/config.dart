@@ -6,4 +6,5 @@ const String kApiBaseUrl = String.fromEnvironment(
 );
 
 /// لينك تحميل التطبيق اللي بيتبعت في زرار الشير.
-const String kApkUrl = String.fromEnvironment('APK_URL', defaultValue: '');
+const String kApkUrl = String.fromEnvironment('APK_URL',
+    defaultValue: 'https://57.129.204.139.sslip.io/get');

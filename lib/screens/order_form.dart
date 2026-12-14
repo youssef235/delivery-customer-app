@@ -144,7 +144,9 @@ class _OrderFormScreenState extends State<OrderFormScreen> {
   }
 
   void _shareApp() {
-    final link = kApkUrl.isEmpty ? 'حمّل تطبيق التوصيل' : 'حمّل تطبيق التوصيل من هنا:\n$kApkUrl';
+    final link = kApkUrl.isEmpty
+        ? 'اطلب من وصل — تطبيق التوصيل'
+        : 'اطلب من وصل — حمّل التطبيق من هنا:\n$kApkUrl';
     Share.share(link);
   }
 
